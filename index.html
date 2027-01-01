@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aisha | Lavender Birthday Dream</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --lavender: #b8a5d1;
+    --purple: #79618e;
+    --light: #f5effa;
+    --white: #fff;
+    --dark: #594d65;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark);
+    background:
+        radial-gradient(circle at 10% 10%, #e6d9f1, transparent 35%),
+        radial-gradient(circle at 90% 80%, #d8c8e8, transparent 35%),
+        linear-gradient(135deg, #fdfaff, #e9def2);
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* BACKGROUND DECORATIONS */
+
+.floating {
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .55;
+    animation: float 8s ease-in-out infinite;
+}
+
+.f1 { top: 10%; left: 5%; font-size: 30px; }
+.f2 { top: 35%; right: 5%; font-size: 35px; animation-delay: 2s; }
+.f3 { bottom: 12%; left: 8%; font-size: 25px; animation-delay: 3s; }
+.f4 { top: 70%; right: 12%; font-size: 30px; animation-delay: 1s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-25px) rotate(15deg); }
+}
+
+/* MAIN CARD */
+
+.page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+}
+
+.card {
+    width: 100%;
+    max-width: 700px;
+    background: rgba(255,255,255,.72);
+    border: 1px solid white;
+    border-radius: 8px;
+    box-shadow: 0 20px 70px rgba(101,75,130,.14);
+    text-align: center;
+    padding: 55px 25px;
+    position: relative;
+    overflow: hidden;
+    animation: enter 1.2s ease;
+}
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.top-label {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #927ca7;
+    margin-bottom: 22px;
+}
+
+.heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 9vw, 75px);
+    font-weight: 400;
+    font-style: italic;
+    color: #806b98;
+}
+
+.subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #9d8cac;
+    margin-top: 5px;
+}
+
+.divider {
+    width: 100px;
+    height: 1px;
+    background: #c8b5d8;
+    margin: 25px auto;
+}
+
+.honor {
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 25px;
+}
+
+.name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 6vw, 43px);
+    font-weight: 400;
+    color: #89749f;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.intro {
+    font-size: 13px;
+    line-height: 2;
+    color: #887d91;
+    max-width: 480px;
+    margin: auto;
+}
+
+/* 3D CAKE */
+
+.cake-section {
+    padding: 35px 0 10px;
+}
+
+.cake-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 27px;
+    color: #806b98;
+}
+
+.cake-instruction {
+    font-size: 11px;
+    color: #a192b1;
+    margin-top: 8px;
+    letter-spacing: 1px;
+}
+
+.cake-stage {
+    height: 330px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+    overflow: hidden;
+}
+
+.cake {
+    position: relative;
+    width: 270px;
+    height: 260px;
+    transform-style: preserve-3d;
+    transform: rotateX(-8deg) rotateY(-22deg);
+    transition: transform 1s ease;
+    cursor: pointer;
+    animation: cakeFloat 4s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+}
+
+.cake:hover {
+    transform: rotateX(-8deg) rotateY(-32deg) scale(1.04);
+}
+
+.tier {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50% / 15%;
+    background: linear-gradient(
+        90deg,
+        #a58bbd,
+        #e6d8ef 25%,
+        #f7effb 55%,
+        #a88fbe
+    );
+    box-shadow:
+        inset -12px 0 20px rgba(100,70,125,.15),
+        0 8px 12px rgba(80,55,100,.13);
+    transform-style: preserve-3d;
+    transition: transform 1.2s ease;
+}
+
+.tier::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fff, #d9c6e7);
+    box-shadow: inset 0 3px 8px #ffffff;
+}
+
+.tier-bottom {
+    width: 250px;
+    height: 105px;
+    top: 145px;
+    z-index: 1;
+}
+
+.tier-middle {
+    width: 195px;
+    height: 90px;
+    top: 83px;
+    z-index: 2;
+}
+
+.tier-top {
+    width: 135px;
+    height: 75px;
+    top: 32px;
+    z-index: 3;
+}
+
+.frosting {
+    position: absolute;
+    top: 20%;
+    left: 0;
+    width: 100%;
+    height: 16px;
+    background: #fff9ff;
+    border-radius: 50%;
+    box-shadow: 0 4px 6px #8b70a340;
+}
+
+.icing-dot {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    background: #aa91c1;
+    border-radius: 50%;
+    top: 55%;
+    box-shadow: 0 2px 4px #6c547c50;
+}
+
+.d1 { left: 20%; }
+.d2 { left: 45%; }
+.d3 { left: 70%; }
+
+.candle {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 38px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+        45deg,
+        #c3a7d9,
+        #c3a7d9 5px,
+        white 5px,
+        white 10px
+    );
+    z-index: 5;
+}
+
+.flame {
+    position: absolute;
+    top: -20px;
+    left: -2px;
+    width: 14px;
+    height: 20px;
+    background: radial-gradient(circle at 50% 70%, #fff9b0, #ffad45);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 15px #ffc66c;
+    animation: flame 0.6s infinite alternate;
+}
+
+@keyframes flame {
+    from { transform: rotate(-45deg) scale(.9); }
+    to { transform: rotate(-35deg) scale(1.1); }
+}
+
+.flower-top {
+    position: absolute;
+    top: 8px;
+    left: 42%;
+    font-size: 25px;
+    z-index: 6;
+}
+
+/* CAKE CUTTING */
+
+.cake.cut {
+    animation: none;
+}
+
+.cake.cut .tier-bottom {
+    transform: translateX(calc(-50% - 35px)) rotate(-7deg);
+}
+
+.cake.cut .tier-middle {
+    transform: translateX(calc(-50% + 35px)) rotate(7deg);
+}
+
+.cake.cut .tier-top {
+    transform: translateX(calc(-50% + 45px)) rotate(10deg);
+}
+
+.cake.cut .flame {
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+.cut-message {
+    display: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #9176aa;
+    animation: enter 1s ease;
+}
+
+.cut-message p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* BUTTONS */
+
+.btn {
+    background: linear-gradient(135deg, #ad95c6, #806a9a);
+    color: white;
+    border: none;
+    padding: 14px 27px;
+    border-radius: 35px;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 20px #9a7dbb50;
+    transition: .3s;
+    margin: 12px 5px;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #9a7dbb60;
+}
+
+/* WISHES */
+
+.wishes {
+    display: none;
+    max-width: 480px;
+    margin: 25px auto 0;
+    padding: 22px;
+    background: #f5eff9;
+    border-radius: 15px;
+    border: 1px solid #e5d9ed;
+    color: #786887;
+    font-size: 13px;
+    line-height: 2;
+    animation: enter 1s ease;
+}
+
+.wishes h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    z-index: 20;
+    top: -15px;
+    width: 8px;
+    height: 13px;
+    animation: fall 4s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(700deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a08eae;
+    margin-top: 35px;
+}
+
+@media(max-width: 480px) {
+    .card {
+        padding: 40px 15px;
+    }
+
+    .cake-stage {
+        height: 290px;
+    }
+
+    .cake {
+        transform: rotateX(-8deg) rotateY(-22deg) scale(.85);
+    }
+
+    .cake:hover {
+        transform: rotateX(-8deg) rotateY(-32deg) scale(.9);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating f1">🌸</div>
+<div class="floating f2">✿</div>
+<div class="floating f3">💜</div>
+<div class="floating f4">🌷</div>
+
+<main class="page">
+
+<section class="card">
+
+    <div class="top-label">
+        ✧ MAALIN GAAR AH ✧
+    </div>
+
+    <h1 class="heading">Dhalasho</h1>
+
+    <div class="subtitle">
+        farxad iyo damaashaad
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="honor">
+        MAANTA WAXAAN U DABAALDEGEYNAA
+    </div>
+
+    <h2 class="name">
+        Aisha Mohamed Muxsin
+    </h2>
+
+    <p class="intro">
+        Maanta waa maalin qurux badan oo ina xusuusinaysa
+        farxadda iyo wanaagga aad nolosha ku soo kordhiso.
+
+        Waxaan kuu rajaynayaa maalin ay ka buuxaan farxad,
+        qosol iyo xusuuso qurux badan oo aan la ilaawi karin.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="cake-section">
+
+        <h2 class="cake-title">
+            Keeg Gaar Ah Adiga Kuu Ah
+        </h2>
+
+        <p class="cake-instruction">
+            ✨ TAABO KEEGA SI AAN U DABAALDEGNO ✨
+        </p>
+
+        <div class="cake-stage">
+
+            <div class="cake" id="cake">
+
+                <div class="tier tier-bottom">
+                    <div class="frosting"></div>
+                    <span class="icing-dot d1"></span>
+                    <span class="icing-dot d2"></span>
+                    <span class="icing-dot d3"></span>
+                </div>
+
+                <div class="tier tier-middle">
+                    <div class="frosting"></div>
+                    <span class="icing-dot d1"></span>
+                    <span class="icing-dot d2"></span>
+                    <span class="icing-dot d3"></span>
+                </div>
+
+                <div class="tier tier-top">
+                    <div class="frosting"></div>
+                    <span class="flower-top">🌸</span>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="cut-message" id="cutMessage">
+            Dhalasho Wacan, Aisha! 💜
+            <p>Hadda niyadda ka sameyso rabitaan wanaagsan. ✨</p>
+        </div>
+
+        <button class="btn" id="cutButton" onclick="cutCake()">
+            🎂 KEEGA JAR
+        </button>
+
+    </div>
+
+    <div>
+        <button class="btn" onclick="showWishes()">
+            FUR DUCADAADA ♡
+        </button>
+    </div>
+
+    <div class="wishes" id="wishes">
+
+        <h3>Aisha, Hambalyo 💜</h3>
+
+        Alle ha kuu barakeeyo cimrigaaga, caafimaadkaaga
+        iyo noloshaada. Sanadkan cusub ee noloshaada
+        ha kaaga dhigo mid ay ka buuxaan farxad, guul iyo kheyr.
+
+        Alle ha ku ilaaliyo, hana kugu hago waddada wanaagsan.
+        Wax kasta oo wanaagsan oo aad hiigsanayso
+        ha kuu fududeeyo, riyooyinkaagana ha kuu rumoobiyo.
+
+        <br><br>
+
+        Waxaan kuu rajaynayaa nolol qurux badan,
+        qalbi deggan iyo maalmo farxad leh.
+
+        <br><br>
+
+        <strong>Dhalasho Wacan! 🌷</strong>
+
+        <br><br>
+
+        Aamiin. 🤍
+
+    </div>
+
+    <div class="footer">
+        JACAYL IYO FARXAD AYAAN KUU SAMEYNAY · MAALIN GAAR AH
+    </div>
+
+</section>
+
+</main>
+
+<script>
+
+let cakeCut = false;
+
+function cutCake() {
+
+    if (cakeCut) return;
+
+    cakeCut = true;
+
+    const cake = document.getElementById("cake");
+
+    cake.classList.add("cut");
+
+    document.getElementById("cutButton").innerText =
+        "KEEGII WAA LA JARAY 💜";
+
+    document.getElementById("cutMessage").style.display =
+        "block";
+
+    createConfetti();
+
+}
+
+function showWishes() {
+
+    const wishes = document.getElementById("wishes");
+
+    wishes.style.display = "block";
+
+    createConfetti();
+
+}
+
+function createConfetti() {
+
+    const colors = [
+        "#b8a5d1",
+        "#d8c5e9",
+        "#ffffff",
+        "#a58bbd",
+        "#e6c9df",
+        "#f3d8a5"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, 5000);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
